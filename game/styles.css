@@ -1,0 +1,129 @@
+/* styles.css — the page around the canvas: a dark, quiet frame and the few
+   words the session speaks, all in soft ink that stays readable as the
+   scene behind them dims. Overlays never intercept the player's hand
+   except where they invite the first touch. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #10101e;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f3e9d2;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease;
+  padding: 0 9%;
+}
+
+.overlay.show { opacity: 1; }
+
+/* A soft veil behind the title words, so they rest easy over the ring. */
+#title {
+  background: radial-gradient(ellipse 62% 54% at 50% 46%, rgba(18, 17, 42, 0.38), rgba(18, 17, 42, 0) 78%);
+}
+
+#title h1 {
+  font-size: 4.6rem;
+  font-weight: normal;
+  letter-spacing: 0.35em;
+  margin: 0 0 0.4rem 0.35em;
+  color: #fdf6e3;
+  text-shadow: 0 2px 26px rgba(10, 10, 30, 0.55);
+}
+
+#title .sub {
+  font-style: italic;
+  font-size: 1.35rem;
+  margin: 0 0 2.2rem;
+  color: #efe3c8;
+}
+
+#title .how {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 34em;
+  margin: 0 0 2.4rem;
+  color: #e8dcbf;
+}
+
+#title .begin {
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: #d9cba6;
+  animation: softpulse 3.6s ease-in-out infinite;
+}
+
+@keyframes softpulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+#hint {
+  justify-content: flex-end;
+  padding-bottom: 2.2rem;
+  font-size: 1.02rem;
+  font-style: italic;
+  color: #efe6cd;
+  text-shadow: 0 1px 12px rgba(8, 8, 24, 0.8);
+}
+
+#breath {
+  justify-content: flex-end;
+  padding-bottom: 3.4rem;
+}
+
+#breath-label {
+  font-size: 2rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: #f2e8d0;
+  text-shadow: 0 2px 18px rgba(8, 8, 24, 0.7);
+  margin: 0;
+}
+
+#rest .sleep {
+  font-size: 2.6rem;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  margin: 0 0 1rem;
+  color: #e9dfc4;
+}
+
+#rest .again {
+  font-size: 0.92rem;
+  letter-spacing: 0.2em;
+  color: #bcae8f;
+}

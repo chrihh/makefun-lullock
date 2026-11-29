@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <section id="title" class="overlay">
+    <h1>Lullock</h1>
+    <p class="sub">the bedtime puzzle that dims you to sleep</p>
+    <p class="how">One slow ring, six tired stars. Turn the ring gently — drag, or
+      hold ← → — and when a star rests in the notch at the top, press space or
+      click to settle it. Each star asleep dims the room and quiets the sound,
+      until the last one gives way to three slow breaths.</p>
+    <p class="begin">click, or press any key, to begin</p>
+  </section>
+
+  <p id="hint" class="overlay"></p>
+
+  <section id="breath" class="overlay">
+    <p id="breath-label">breathe in</p>
+  </section>
+
+  <section id="rest" class="overlay">
+    <p class="sleep">sleep well</p>
+    <p class="again">click, or press R, to drift again</p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
